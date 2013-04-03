@@ -3,6 +3,7 @@ MindMup data format for mind maps is JSON, with each idea identified by a numeri
 # version 2
 ```
 {
+formatVersion:2, /*numeric */
 id: _idea id_, /* numeric */
 title: _idea title_, /* string */
 attr : {  /* key-value map of style properties, optional */
@@ -17,7 +18,8 @@ ideas: { _rank_: {_sub idea_}, _rank2_: {_sub idea 2_} ... }, /* key-value map o
 Key changes from version 1: 
 * style is replaced with attr.style, so background is idea.attr.style.background
 * collapsed was moved from style into a top level attribute (idea.attr.collapsed)
-* attachments are supported in attr.attachmenbt
+* attachments are supported in attr.attachment
+* formatVersion attribute is added (only for the aggregate root) and used for automatic content format upgrade 
 
 
 # version 1
