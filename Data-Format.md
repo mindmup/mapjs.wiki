@@ -1,6 +1,26 @@
-MindMup data format for mind maps is JSON, with each idea identified by a numeric ID and, in case of subideas, an ordering rank. 
+MindMup data format for mind maps is JSON, with each idea identified by a numeric ID and, in case of subideas, an ordering rank. Format version 2 is active since 3 April 2013.
+
+# version 2
+```
+{
+id: _idea id_, /* numeric */
+title: _idea title_, /* string */
+attr : {  /* key-value map of style properties, optional */
+   style: { }, /* key-value map of style properties, optional */
+   collapsed: true/false /* optional */
+   attachment: { contentType: _content type_, content: _content_ }
+}
+ideas: { _rank_: {_sub idea_}, _rank2_: {_sub idea 2_} ... }, /* key-value map of subideas, optional */ 
+}
+```
+
+Key changes from version 1: 
+* style is replaced with attr.style, so background is idea.attr.style.background
+* collapsed was moved from style into a top level attribute (idea.attr.collapsed)
+* attachments are supported in attr.attachmenbt
 
 
+# version 1
 ```
 {
 id: _idea id_, /* numeric */
