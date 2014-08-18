@@ -3,10 +3,10 @@ MindMup data format for mind maps is JSON, with each idea identified by a numeri
 ## version 2
 ```
 {
-formatVersion:2, /*numeric */
+formatVersion:2, /*numeric, compulsory for root idea, optional for subideas */
 id: _idea id_, /* numeric */
 title: _idea title_, /* string */
-attr : {  /* key-value map of style properties, optional */
+attr : {  /* key-value map of idea attributes, optional */
    style: { }, /* key-value map of style properties, optional */
    collapsed: true/false /* optional */
    attachment: { contentType: _content type_, content: _content_ }
