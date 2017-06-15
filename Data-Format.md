@@ -1,10 +1,39 @@
-MindMup data format for mind maps is JSON, with each idea identified by a numeric ID and, in case of subideas, an ordering rank. Format version 2 is active since 3 April 2013.
+MindMup data format for mind maps is JSON, with each idea identified by a numeric ID and, in case of subideas, an ordering rank. Format version 3 is active since 1 January 2017.
+
+## version 3
+
+`aggregate root`
+
+```
+{
+formatVersion:3, /*numeric, only applicable to root idea*/
+id: _aggregate idea id_, /* alphanumeric */
+attr: {}, /* aggregate attributes, such as the map theme */
+ideas: { _rank_: {_root idea_}, _rank2_: {_root idea 2_} ... }, /* key-value map of root nodes */ 
+}
+```
+
+`invididual ideas`
+```
+{
+id: _idea id_, /*alphanumeric */
+title: _idea title_, /* string */
+attr : {  /* key-value map of idea attributes, optional */
+   style: { }, /* key-value map of style properties, optional */
+   collapsed: true/false /* optional */
+   attachment: { contentType: _content type_, content: _content_ },
+   icon: { url: _icon url_, position: _icon position_, width: _icon width_, height: _icon height_ }
+}
+```
+
+Key changes from version 3: object root represents just the content aggregate, not the main node of the map. ideas within the aggregate root are root nodes. (version 3 brings support for multiple roots).
+
 
 ## version 2
 ```
 {
 formatVersion:2, /*numeric, only applicable to root idea*/
-id: _idea id_, /* numeric */
+id: _idea id_, /* alphanumeric */
 title: _idea title_, /* string */
 attr : {  /* key-value map of idea attributes, optional */
    style: { }, /* key-value map of style properties, optional */
